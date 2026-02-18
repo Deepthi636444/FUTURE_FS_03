@@ -1,0 +1,59 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}Search Results - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="hero" style="padding: 50px 2rem;">
+    <h1>Search Results</h1>
+    <p>Showing results for "{{ search_query }}"</p>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if products %}
+        <p style="margin-bottom: 1.5rem; color: #666;">Found {{ products|length }} product(s)</p>
+        <div class="grid grid-4">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <div style="background-color: #F4E4D7; height: 300px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image" style="font-size: 48px; color: #999;"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <p class="product-category">{{ product.category.name }}</p>
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <div class="product-price">
+                        {% if product.discount_price %}
+                        <span class="original-price">₹{{ product.price }}</span>
+                        <span class="current-price">₹{{ product.discount_price }}</span>
+                        {% else %}
+                        <span class="current-price">₹{{ product.price }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-footer">
+                        <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary">View</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 3rem;">
+            <i class="fas fa-search" style="font-size: 60px; color: #ddd; margin-bottom: 1rem;"></i>
+            <h2>No products found</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;">We couldn't find any products matching "{{ search_query }}"</p>
+            <a href="{% url 'products' %}" class="btn btn-primary">Browse All Products</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

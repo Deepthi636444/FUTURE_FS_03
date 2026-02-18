@@ -1,0 +1,125 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}Products - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="hero" style="padding: 50px 2rem;">
+    <h1>Our Products</h1>
+    <p>Browse our premium collection of ethnic wear and fashion</p>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3 col-md-4">
+                <div class="filter-section">
+                    <h5 class="filter-title"><i class="fas fa-filter"></i> Filters</h5>
+
+                    <!-- Category Filter -->
+                    <div class="filter-group mb-3">
+                        <label class="filter-title">Category</label>
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">All Categories</option>
+                            {% for category in categories %}
+                            <option value="{{ category.slug }}">{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group mb-3">
+                        <label class="filter-title">Price Range</label>
+                        <div class="price-range">
+                            <input 
+                                type="range" 
+                                id="priceRange" 
+                                class="form-range"
+                                min="0" 
+                                max="1000" 
+                                step="100"
+                                style="width: 100%;"
+                            >
+                            <p class="text-center mt-2 mb-0" style="font-weight: 700;">Max: ₹<span id="priceDisplay">1000</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Sort -->
+                    <div class="filter-group">
+                        <label class="filter-title">Sort By</label>
+                        <select id="sortSelect" class="form-control">
+                            <option value="">Latest</option>
+                            <option value="price_low">Price: Low to High</option>
+                            <option value="price_high">Price: High to Low</option>
+                            <option value="name">Name: A-Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div class="col-lg-9 col-md-8">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3>Products</h3>
+                    <p class="mb-0" style="color: var(--text-light);">Showing <strong>{{ products|length }}</strong> products</p>
+                </div>
+
+                {% if products %}
+                <div id="productsContainer" class="row g-4">
+                    {% for product in products %}
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="product-card">
+                            <div class="product-image">
+                                {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                {% else %}
+                                <div style="background-color: #F4E4D7; height: 320px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-image" style="font-size: 48px; color: #999;"></i>
+                                </div>
+                                {% endif %}
+                                {% if product.is_new %}
+                                <span class="product-badge new">New</span>
+                                {% endif %}
+                                {% if product.is_on_sale %}
+                                <span class="product-badge sale">-{{ product.get_discount_percentage }}%</span>
+                                {% endif %}
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">{{ product.category.name }}</p>
+                                <h3 class="product-name">{{ product.name }}</h3>
+                                <div class="product-price">
+                                    {% if product.discount_price %}
+                                    <span class="original-price">₹{{ product.price }}</span>
+                                    <span class="current-price">₹{{ product.discount_price }}</span>
+                                    {% else %}
+                                    <span class="current-price">₹{{ product.price }}</span>
+                                    {% endif %}
+                                </div>
+                                <p class="product-description">{{ product.description|truncatewords:10 }}</p>
+                            <div class="product-footer">
+                                <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary">View</a>
+                                <button class="btn btn-outline add-to-cart" data-product-name="{{ product.name }}">❤️ Wishlist</button>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-center" style="padding: 2rem;">No products found. Please adjust filters.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById('priceRange').addEventListener('input', function() {
+    document.getElementById('priceDisplay').textContent = this.value;
+});
+</script>
+
+{% endblock %}

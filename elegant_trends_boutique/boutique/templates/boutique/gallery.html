@@ -1,0 +1,51 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}Gallery - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="hero" style="padding: 50px 2rem;">
+    <h1>Our Gallery</h1>
+    <p>Browse our beautiful collection of ethnic wear and fashion</p>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if products %}
+        <div class="grid grid-3">
+            {% for product in products %}
+            <div style="position: relative; overflow: hidden; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease;" 
+                 onclick="openProductModal('{{ product.slug }}')">
+                <div style="background-color: #F4E4D7; padding-bottom: 100%; position: relative; overflow: hidden;">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}"
+                         style="position: absolute; width: 100%; height: 100%; object-fit: cover; top: 0; left: 0; transition: transform 0.3s ease;">
+                    {% else %}
+                    <div style="position: absolute; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image" style="font-size: 48px; color: #999;"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); 
+                            padding: 1rem; color: white; transform: translateY(50px); transition: transform 0.3s ease;">
+                    <h3 style="color: white; margin: 0;">{{ product.name }}</h3>
+                    <p style="color: #FFB6D9; margin: 0.5rem 0 0;">₹{{ product.price }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center" style="padding: 2rem;">No products in gallery yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+function openProductModal(productSlug) {
+    window.location.href = '{% url "product_detail" "SLUG" %}'.replace('SLUG', productSlug);
+}
+</script>
+
+{% endblock %}

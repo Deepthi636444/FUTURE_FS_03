@@ -1,0 +1,174 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="container" style="padding-top: 2rem; padding-bottom: 1rem;">
+    <nav style="font-size: 0.9rem;">
+        <a href="{% url 'home' %}">Home</a> / 
+        <a href="{% url 'category_detail' product.category.slug %}">{{ product.category.name }}</a> / 
+        <span>{{ product.name }}</span>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+            <!-- Product Image -->
+            <div>
+                <div style="background-color: #F4E4D7; border-radius: 10px; overflow: hidden; margin-bottom: 1rem;">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; height: auto;">
+                    {% else %}
+                    <div style="height: 500px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image" style="font-size: 80px; color: #999;"></i>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div>
+                <p class="product-category">{{ product.category.name }}</p>
+                <h1 style="margin-bottom: 0.5rem;">{{ product.name }}</h1>
+
+                <!-- Price -->
+                <div class="product-price" style="margin-bottom: 1rem; padding: 1rem 0; border-bottom: 2px solid #FFB6D9;">
+                    {% if product.discount_price %}
+                    <span class="original-price" style="font-size: 1.1rem;">₹{{ product.price }}</span>
+                    <span class="current-price" style="font-size: 1.8rem;">₹{{ product.discount_price }}</span>
+                    <span class="product-discount" style="font-size: 1rem;">Save {{ product.get_discount_percentage }}%</span>
+                    {% else %}
+                    <span class="current-price" style="font-size: 1.8rem;">₹{{ product.price }}</span>
+                    {% endif %}
+                </div>
+
+                <!-- Status Badges -->
+                <div style="margin-bottom: 1.5rem;">
+                    {% if product.is_new %}
+                    <span class="product-badge new">New Arrival</span>
+                    {% endif %}
+                    {% if product.is_on_sale %}
+                    <span class="product-badge sale">On Sale</span>
+                    {% endif %}
+                </div>
+
+                <!-- Description -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Description</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+
+                <!-- Available Sizes -->
+                {% if product_sizes %}
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 0.5rem;">Available Sizes</h3>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        {% for size in product_sizes %}
+                        <button style="padding: 10px 15px; border: 2px solid #FFB6D9; background: white; border-radius: 5px; cursor: pointer; transition: all 0.3s;">
+                            {{ size }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Stock Status -->
+                <div style="margin-bottom: 2rem; padding: 1rem; background-color: {% if product.stock_quantity > 0 %}#e8f5e9{% else %}#ffebee{% endif %}; border-radius: 5px;">
+                    {% if product.stock_quantity > 0 %}
+                    <p style="color: #2e7d32; margin: 0;"><i class="fas fa-check-circle"></i> {{ product.stock_quantity }} in stock</p>
+                    {% else %}
+                    <p style="color: #c62828; margin: 0;"><i class="fas fa-times-circle"></i> Currently out of stock</p>
+                    {% endif %}
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                    <button class="btn btn-primary" style="flex: 1;">
+                        <i class="fas fa-heart"></i> Add to Wishlist
+                    </button>
+                    {% if site_settings.business_whatsapp %}
+                    <a href="https://wa.me/{{ site_settings.business_whatsapp }}?text=Hi!%20I'm%20interested%20in%20{{ product.name }}" 
+                       target="_blank" class="btn btn-secondary" style="flex: 1;">
+                        <i class="fab fa-whatsapp"></i> Ask on WhatsApp
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Product Inquiry Form -->
+                <div style="background-color: #FFF5E6; padding: 1.5rem; border-radius: 10px;">
+                    <h3 style="margin-bottom: 1rem;">Interested in this product?</h3>
+                    <form method="POST" action="{% url 'product_inquiry' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_name" value="{{ product.name }}">
+                        
+                        <div class="form-group">
+                            <input type="text" name="customer_name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="customer_email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="phone" class="form-control" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <select name="inquiry_type" class="form-control" required>
+                                <option value="">Select Inquiry Type</option>
+                                <option value="pricing">Pricing Inquiry</option>
+                                <option value="availability">Availability Check</option>
+                                <option value="customization">Customization Request</option>
+                                <option value="bulk_order">Bulk Order</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" class="form-control" placeholder="Your Message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        {% if related_products %}
+        <div style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid #F4E4D7;">
+            <h2 class="section-title">Related Products</h2>
+            <div class="grid grid-4">
+                {% for related in related_products %}
+                <div class="product-card">
+                    <div class="product-image">
+                        {% if related.image %}
+                        <img src="{{ related.image.url }}" alt="{{ related.name }}">
+                        {% else %}
+                        <div style="background-color: #F4E4D7; height: 300px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image" style="font-size: 48px; color: #999;"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">{{ related.category.name }}</p>
+                        <h3 class="product-name">{{ related.name }}</h3>
+                        <div class="product-price">
+                            {% if related.discount_price %}
+                            <span class="original-price">₹{{ related.price }}</span>
+                            <span class="current-price">₹{{ related.discount_price }}</span>
+                            {% else %}
+                            <span class="current-price">₹{{ related.price }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-footer">
+                            <a href="{% url 'product_detail' related.slug %}" class="btn btn-primary">View</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

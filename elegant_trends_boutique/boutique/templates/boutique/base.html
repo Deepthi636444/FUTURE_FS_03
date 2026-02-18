@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elegant Trends Boutique - Premium ethnic wear, sarees, kurtis, western dresses, and accessories">
+    <meta name="keywords" content="boutique, ethnic wear, sarees, kurtis, dresses, accessories">
+    <title>{% block title %}Elegant Trends Boutique{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap (optional, for responsive grid) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/boutique-designs.css' %}">>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="navbar-brand">
+                <i class="fas fa-diamond"></i> Elegant Trends
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'products' %}">Products</a></li>
+                <li><a href="{% url 'categories' %}">Categories</a></li>
+                <li><a href="{% url 'new_arrivals' %}">New Arrivals</a></li>
+                <li><a href="{% url 'sale' %}">Sale</a></li>
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+            <button id="mobileMenuToggle" class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <!-- About Section -->
+                <div class="footer-section">
+                    <h3>Elegant Trends Boutique</h3>
+                    <p>Your destination for premium ethnic wear, sarees, kurtis, western dresses, and accessories. Experience elegance and style with our curated collection.</p>
+                    <div class="social-links">
+                        {% if site_settings.instagram_url %}
+                        <a href="{{ site_settings.instagram_url }}" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.facebook_url %}
+                        <a href="{{ site_settings.facebook_url }}" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.business_whatsapp %}
+                        <a href="https://wa.me/{{ site_settings.business_whatsapp }}" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'products' %}">Products</a>
+                    <a href="{% url 'categories' %}">Categories</a>
+                    <a href="{% url 'gallery' %}">Gallery</a>
+                    <a href="{% url 'testimonials' %}">Testimonials</a>
+                    <a href="{% url 'contact' %}">Contact Us</a>
+                </div>
+
+                <!-- Categories -->
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <a href="{% url 'products' %}?sort_by=newest">New Arrivals</a>
+                    <a href="{% url 'products' %}?sort_by=price_low">Affordable Collection</a>
+                    <a href="{% url 'products' %}?sort_by=price_high">Premium Collection</a>
+                    <a href="{% url 'sale' %}">Limited Offers</a>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h3>Get In Touch</h3>
+                    {% if site_settings %}
+                        <p><strong>Phone:</strong> {{ site_settings.business_phone }}</p>
+                        <p><strong>Email:</strong> {{ site_settings.business_email }}</p>
+                        <p><strong>Address:</strong> {{ site_settings.address }}</p>
+                        {% if site_settings.opening_hours %}
+                        <p><strong>Hours:</strong> {{ site_settings.opening_hours }}</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Elegant Trends Boutique. All rights reserved.</p>
+                <p>
+                    <a href="{% url 'terms' %}">Terms & Conditions</a> | 
+                    <a href="{% url 'privacy' %}">Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,75 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}Testimonials - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="hero" style="padding: 50px 2rem;">
+    <h1>Customer Testimonials</h1>
+    <p>See what our happy customers have to say</p>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if testimonials %}
+        <div class="grid grid-3">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-card">
+                {% if testimonial.image %}
+                <img src="{{ testimonial.image.url }}" alt="{{ testimonial.customer_name }}" class="testimonial-image">
+                {% else %}
+                <div class="testimonial-image">
+                    <i class="fas fa-user" style="font-size: 40px; color: white;"></i>
+                </div>
+                {% endif %}
+                <p class="testimonial-text">"{{ testimonial.message }}"</p>
+                <p class="testimonial-author">{{ testimonial.customer_name }}</p>
+                <div class="testimonial-rating">
+                    {% for i in ""|ljust:testimonial.rating %}⭐ {% endfor %}({{ testimonial.rating }}/5)
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center" style="padding: 2rem;">No testimonials yet.</p>
+        {% endif %}
+
+        <!-- Add Your Testimonial -->
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #F4E4D7;">
+            <h2 class="section-title">Share Your Experience</h2>
+            <div style="max-width: 500px; margin: 0 auto; background-color: #FFF5E6; padding: 2rem; border-radius: 10px;">
+                <form method="POST" action="{% url 'contact' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <select name="rating" class="form-control" required>
+                            <option value="">Select Rating</option>
+                            <option value="5">⭐ 5 - Excellent</option>
+                            <option value="4">⭐ 4 - Very Good</option>
+                            <option value="3">⭐ 3 - Good</option>
+                            <option value="2">⭐ 2 - Fair</option>
+                            <option value="1">⭐ 1 - Poor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Testimonial</label>
+                        <textarea name="message" class="form-control" placeholder="Share your experience..." rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Testimonial</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

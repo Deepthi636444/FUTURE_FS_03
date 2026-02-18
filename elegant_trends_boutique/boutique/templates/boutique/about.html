@@ -1,0 +1,98 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}About Us - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="hero" style="padding: 50px 2rem;">
+    <h1>About Elegant Trends Boutique</h1>
+    <p>Your destination for premium ethnic and western fashion</p>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- About Section -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <img src="https://via.placeholder.com/500x400?text=About+Us" alt="About Us" style="width: 100%; border-radius: 10px;">
+            </div>
+            <div>
+                <h2 style="margin-bottom: 1rem;">Our Story</h2>
+                {% if site_settings %}
+                <p style="line-height: 1.8; margin-bottom: 1.5rem;">{{ site_settings.short_bio }}</p>
+                {% else %}
+                <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                    Elegant Trends Boutique was founded with a passion for bringing premium ethnic and western fashion to customers looking for quality, style, and elegance. 
+                    We believe that every woman deserves to feel confident and beautiful in what she wears.
+                </p>
+                {% endif %}
+                <p style="line-height: 1.8;">
+                    Our carefully curated collection features the finest ethnic wear, sarees, kurtis, western dresses, 
+                    and accessories from various designers and artisans. We're committed to providing excellent customer service 
+                    and helping you find the perfect piece for every occasion.
+                </p>
+            </div>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div style="margin: 3rem 0;">
+            <h2 class="section-title">Why Choose Elegant Trends?</h2>
+            <div class="grid grid-4" style="margin-top: 2rem;">
+                <div class="contact-info" style="padding: 1.5rem;">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-gem" style="font-size: 40px; color: #FFB6D9;"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Premium Quality</h3>
+                    <p style="text-align: center; margin: 0;">We carefully select every piece to ensure the highest quality standards.</p>
+                </div>
+
+                <div class="contact-info" style="padding: 1.5rem;">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-star" style="font-size: 40px; color: #FFB6D9;"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Exclusive Designs</h3>
+                    <p style="text-align: center; margin: 0;">Unique and trendy designs that you won't find anywhere else.</p>
+                </div>
+
+                <div class="contact-info" style="padding: 1.5rem;">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-shipping-fast" style="font-size: 40px; color: #FFB6D9;"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Fast Delivery</h3>
+                    <p style="text-align: center; margin: 0;">Quick and reliable delivery to your doorstep.</p>
+                </div>
+
+                <div class="contact-info" style="padding: 1.5rem;">
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <i class="fas fa-headset" style="font-size: 40px; color: #FFB6D9;"></i>
+                    </div>
+                    <h3 style="text-align: center; margin-bottom: 0.5rem;">Customer Support</h3>
+                    <p style="text-align: center; margin: 0;">24/7 customer support to assist you with any queries.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 3rem 0;">
+            <div style="background-color: #FFF5E6; padding: 2rem; border-radius: 10px;">
+                <h3 style="color: #FFB6D9; margin-bottom: 1rem;"><i class="fas fa-bullseye"></i> Our Mission</h3>
+                <p>To empower women through fashion by offering premium quality clothing that boosts confidence and celebrates individuality.</p>
+            </div>
+
+            <div style="background-color: #FFF5E6; padding: 2rem; border-radius: 10px;">
+                <h3 style="color: #FFB6D9; margin-bottom: 1rem;"><i class="fas fa-eye"></i> Our Vision</h3>
+                <p>To become the leading boutique brand known for elegant fashion, exceptional quality, and outstanding customer service.</p>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #FFB6D9 0%, #FFF5E6 100%); border-radius: 10px; margin-top: 3rem;">
+            <h2 style="color: white; margin-bottom: 1rem;">Ready to Explore Our Collection?</h2>
+            <a href="{% url 'products' %}" class="btn btn-primary">Shop Now</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

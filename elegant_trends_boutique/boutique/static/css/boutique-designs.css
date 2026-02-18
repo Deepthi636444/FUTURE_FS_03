@@ -1,0 +1,220 @@
+/* Boutique Design Patterns and Decorative Elements */
+
+/* Background Pattern SVGs and Gradients */
+.hero {
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+}
+
+/* New Arrivals Section Background */
+.new-arrivals-section {
+    background-color: #FFF5E6;
+    position: relative;
+}
+
+.new-arrivals-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="boutique" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(232, 155, 172, 0.05)" stroke-width="2"/><circle cx="100" cy="100" r="60" fill="none" stroke="rgba(232, 155, 172, 0.03)" stroke-width="1"/><circle cx="50" cy="50" r="20" fill="rgba(232, 155, 172, 0.02)"/><circle cx="150" cy="150" r="15" fill="rgba(232, 155, 172, 0.02)"/></pattern></defs><rect width="200" height="200" fill="white"/><rect width="200" height="200" fill="url(%23boutique)"/></svg>');
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Testimonials Section Background */
+.testimonials-section {
+    background-color: #FFF5E6;
+    position: relative;
+}
+
+.testimonials-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 40px,
+            rgba(244, 228, 215, 0.5) 40px,
+            rgba(244, 228, 215, 0.5) 41px
+        );
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+}
+
+/* Decorative Diamond Pattern */
+.diamond-pattern {
+    background-image: 
+        linear-gradient(45deg, var(--primary-light) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--primary-light) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--primary-light) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--primary-light) 75%);
+    background-size: 30px 30px;
+    background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+    background-color: var(--light-color);
+    opacity: 0.05;
+}
+
+/* Ornamental Dividers */
+.ornamental-divider {
+    text-align: center;
+    margin: 2rem 0;
+    position: relative;
+    height: 20px;
+}
+
+.ornamental-divider::before {
+    content: '✦ ✦ ✦';
+    color: var(--primary-color);
+    font-size: 1rem;
+    letter-spacing: 1rem;
+}
+
+/* Decorative Corner Elements */
+.corner-decoration {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--primary-light);
+    opacity: 0.3;
+}
+
+.corner-decoration.top-left {
+    top: 20px;
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner-decoration.top-right {
+    top: 20px;
+    right: 20px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner-decoration.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner-decoration.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Boutique Flower Bloom Animation */
+@keyframes bloomFade {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+.bloom {
+    animation: bloomFade 3s ease-in-out infinite;
+}
+
+/* Silk Texture Overlay */
+.silk-texture {
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, .03),
+            rgba(0, 0, 0, .03) 1px,
+            transparent 1px,
+            transparent 2px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, .03),
+            rgba(0, 0, 0, .03) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+}
+
+/* Gradient Border Decoration */
+.gradient-border-top {
+    border-top: 3px solid;
+    border-image: linear-gradient(to right, transparent, var(--primary-color), transparent) 0 0 1 0;
+}
+
+.gradient-border-bottom {
+    border-bottom: 3px solid;
+    border-image: linear-gradient(to right, transparent, var(--primary-color), transparent) 0 0 1 0;
+}
+
+/* Boutique Card Shadow Enhancement */
+.boutique-shadow {
+    box-shadow: 
+        0 2px 4px rgba(232, 155, 172, 0.1),
+        0 8px 16px rgba(232, 155, 172, 0.15),
+        0 16px 32px rgba(232, 155, 172, 0.1);
+}
+
+/* Elegant Typography Decoration */
+.elegant-text {
+    position: relative;
+    display: inline-block;
+    padding: 0 1rem;
+}
+
+.elegant-text::before,
+.elegant-text::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+.elegant-text::before {
+    left: 0;
+}
+
+.elegant-text::after {
+    right: 0;
+}
+
+/* Boutique Color Transitions */
+.gradient-text-elegant {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Responsive Decorations */
+@media (max-width: 768px) {
+    .corner-decoration {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .ornamental-divider::before {
+        font-size: 0.8rem;
+        letter-spacing: 0.5rem;
+    }
+}

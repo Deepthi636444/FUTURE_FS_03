@@ -1,0 +1,151 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="hero" style="padding: 50px 2rem;">
+    <h1>Get In Touch</h1>
+    <p>We'd love to hear from you. Send us a message!</p>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+            <!-- Contact Form -->
+            <div>
+                <h2 style="margin-bottom: 1.5rem;">Send us a Message</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="id_name">Name</label>
+                        {{ form.name }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_email">Email</label>
+                        {{ form.email }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_phone">Phone</label>
+                        {{ form.phone }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_subject">Subject</label>
+                        {{ form.subject }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_message">Message</label>
+                        {{ form.message }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Contact Information -->
+            <div>
+                <h2 style="margin-bottom: 1.5rem;">Contact Information</h2>
+                
+                {% if site_settings %}
+                <div class="contact-info">
+                    {% if site_settings.business_phone %}
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Phone</h3>
+                            <p><a href="tel:{{ site_settings.business_phone }}">{{ site_settings.business_phone }}</a></p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if site_settings.business_email %}
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Email</h3>
+                            <p><a href="mailto:{{ site_settings.business_email }}">{{ site_settings.business_email }}</a></p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if site_settings.address %}
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Address</h3>
+                            <p>{{ site_settings.address }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if site_settings.opening_hours %}
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>Opening Hours</h3>
+                            <p>{{ site_settings.opening_hours }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if site_settings.business_whatsapp %}
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-item-text">
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/{{ site_settings.business_whatsapp }}" target="_blank">Chat with us</a></p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Social Media Links -->
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid #F4E4D7;">
+                    <h3 style="margin-bottom: 1rem;">Follow Us</h3>
+                    <div class="social-links">
+                        {% if site_settings.instagram_url %}
+                        <a href="{{ site_settings.instagram_url }}" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        {% endif %}
+                        {% if site_settings.facebook_url %}
+                        <a href="{{ site_settings.facebook_url }}" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Google Maps -->
+        {% if site_settings and site_settings.google_maps_embed %}
+        <div style="margin-top: 3rem;">
+            <h2 style="margin-bottom: 1.5rem;">Location</h2>
+            <div style="border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                {{ site_settings.google_maps_embed|safe }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

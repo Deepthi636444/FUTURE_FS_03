@@ -1,0 +1,227 @@
+{% extends 'boutique/base.html' %}
+{% load static %}
+
+{% block title %}Home - Elegant Trends Boutique{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" style="background-image: url('{% static 'images/home-bg.jpg' %}'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(139, 106, 123, 0.6); z-index: 1;"></div>
+    <!-- Decorative blooms -->
+    <svg class="hero-decoration" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="position: absolute; top: 20px; right: 50px; width: 80px; height: 80px; opacity: 0.25; z-index: 2;">
+        <circle cx="50" cy="50" r="15" fill="white"/>
+        <circle cx="35" cy="35" r="8" fill="white"/>
+        <circle cx="65" cy="35" r="8" fill="white"/>
+        <circle cx="35" cy="65" r="8" fill="white"/>
+        <circle cx="65" cy="65" r="8" fill="white"/>
+        <circle cx="50" cy="30" r="6" fill="white"/>
+        <circle cx="70" cy="50" r="6" fill="white"/>
+        <circle cx="50" cy="70" r="6" fill="white"/>
+        <circle cx="30" cy="50" r="6" fill="white"/>
+    </svg>
+    
+    <svg class="hero-decoration" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="position: absolute; bottom: 30px; left: 60px; width: 100px; height: 100px; opacity: 0.2; animation: rotateGently 20s linear infinite; z-index: 2;">
+        <path d="M 50 10 L 60 35 L 85 35 L 65 50 L 75 75 L 50 60 L 25 75 L 35 50 L 15 35 L 40 35 Z" fill="white"/>
+    </svg>
+
+    <div class="hero-content" style="position: relative; z-index: 3;">
+        <h1>Elegant Trends Boutique</h1>
+        <p>Discover Premium Ethnic & Western Fashion</p>
+        <a href="{% url 'products' %}" class="btn btn-primary">Shop Now</a>
+    </div>
+</section>
+
+<!-- Limited Offer Banner -->
+<div class="container">
+    <div class="limited-offer mt-3">
+        <h2>🎉 Limited Time Offer!</h2>
+        <p>Get special discounts on selected items. Hurry up!</p>
+        <a href="{% url 'sale' %}" class="btn btn-primary">View Offers</a>
+    </div>
+</div>
+
+<!-- Categories Section -->
+{% if categories %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Shop by Category</h2>
+        <div class="row g-5">
+            {% for category in categories %}
+            <div class="col-lg-4 col-md-6">
+                <a href="{% url 'category_detail' category.slug %}" style="text-decoration: none;">
+                    <div class="category-card">
+                        <div class="category-image">
+                            {% if category.image %}
+                            <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                            {% else %}
+                            <div style="background-color: #E89BAC; height: 280px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-image" style="font-size: 60px; color: white;"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="category-name">
+                            <h3>{{ category.name }}</h3>
+                            <span class="category-count">Explore Collection</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- New Arrivals Section -->
+{% if new_products %}
+<section class="section new-arrivals-section">
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="ornamental-divider mb-4"></div>
+        <h2 class="section-title text-center mb-5">New Arrivals</h2>
+        <div class="row g-4">
+            {% for product in new_products %}
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <div style="background-color: #F4E4D7; height: 320px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image" style="font-size: 48px; color: #999;"></i>
+                        </div>
+                        {% endif %}
+                        <span class="product-badge new">New</span>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">{{ product.category.name }}</p>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <div class="product-price">
+                            {% if product.discount_price %}
+                            <span class="original-price">₹{{ product.price }}</span>
+                            <span class="current-price">₹{{ product.discount_price }}</span>
+                            <span class="product-discount">-{{ product.get_discount_percentage }}%</span>
+                            {% else %}
+                            <span class="current-price">₹{{ product.price }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-footer">
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'new_arrivals' %}" class="btn btn-secondary">View All New Arrivals</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Sale Items Section -->
+{% if sale_products %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Limited Offers</h2>
+        <div class="row g-4">
+            {% for product in sale_products %}
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <div style="background-color: #F4E4D7; height: 320px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-image" style="font-size: 48px; color: #999;"></i>
+                        </div>
+                        {% endif %}
+                        {% if product.is_on_sale %}
+                        <span class="product-badge sale">-{{ product.get_discount_percentage }}%</span>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">{{ product.category.name }}</p>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        <div class="product-price">
+                            {% if product.discount_price %}
+                            <span class="original-price">₹{{ product.price }}</span>
+                            <span class="current-price">₹{{ product.discount_price }}</span>
+                            {% else %}
+                            <span class="current-price">₹{{ product.price }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="product-footer">
+                            <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'sale' %}" class="btn btn-secondary">View All Offers</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Testimonials Section -->
+{% if testimonials %}
+<section class="section testimonials-section">
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="ornamental-divider mb-4"></div>
+        <h2 class="section-title text-center mb-5">What Our Customers Say</h2>
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-card">
+                    {% if testimonial.image %}
+                    <img src="{{ testimonial.image.url }}" alt="{{ testimonial.customer_name }}" class="testimonial-image">
+                    {% else %}
+                    <div class="testimonial-image">
+                        <i class="fas fa-user" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    {% endif %}
+                    <p class="testimonial-text">"{{ testimonial.message }}"</p>
+                    <p class="testimonial-author">{{ testimonial.customer_name }}</p>
+                    <div class="testimonial-rating">
+                        {% for i in ""|ljust:testimonial.rating %}⭐ {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'testimonials' %}" class="btn btn-outline">View All Reviews</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Newsletter Section -->
+<section class="section" style="background: linear-gradient(135deg, #FFB6D9 0%, #FFF5E6 100%);">
+    <div class="container">
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <h2 style="color: white; margin-bottom: 1rem;">Subscribe to Our Newsletter</h2>
+            <p style="color: rgba(255, 255, 255, 0.95); margin-bottom: 2rem;">Get updates on new arrivals, special offers, and exclusive deals directly to your inbox.</p>
+            
+            <form method="POST" action="{% url 'newsletter_subscribe' %}" id="newsletterForm">
+                {% csrf_token %}
+                <div style="display: flex; gap: 10px;">
+                    <input 
+                        type="email" 
+                        name="email" 
+                        placeholder="Enter your email" 
+                        class="form-control"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
